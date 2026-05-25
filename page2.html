@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CoinManga - Read Manga Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="des2.css"/>
+</head>
+<body>
+ 
+<!-- Announce -->
+<div class="announce">
+  📚 Over 50,000 chapters available — all free. <a href="#">Support us on Discord →</a>
+</div>
+ 
+<!-- Nav -->
+<nav>
+  <a href="index.html" class="logo">CoinManga</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="page2.html#Manga">Manga</a>
+    <a href="page2.html#Manhwa">Manhwa</a>
+    <a href="page2.html#Manhua">Manhua</a>
+    <a href="page2.html" class="active">Browse</a>
+  </div>
+  <div class="nav-search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input id="navSearch" type="text" placeholder="Search manga, manhwa..."/>
+  </div>
+  <button class="btn-nav" id="bookmarkBtn">Search</button>
+</nav>
+ 
+<!-- Page Header -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span>Browse All</span>
+    </div>
+    <div class="page-title">Browse <span>All Series</span></div>
+    <div class="page-subtitle">Discover your next favorite manga, manhwa, or manhua from our full catalog</div>
+  </div>
+</div>
+ 
+<!-- Layout -->
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="filter-box">
+      <div class="filter-title">Filters</div>
+      <div class="filter-group">
+        <div class="filter-label">Type</div>
+        <select id="typeFilter" class="filter-select">
+          <option>All Types</option>
+          <option>Manga (Japan)</option>
+          <option>Manhwa (Korea)</option>
+          <option>Manhua (China)</option>
+          <option>Novel</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Status</div>
+        <select id="statusFilter" class="filter-select">
+          <option>All Status</option>
+          <option>Ongoing</option>
+          <option>Completed</option>
+          <option>Hiatus</option>
+          <option>Dropped</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Sort By</div>
+        <select id="sortFilterSide" class="filter-select">
+          <option>Latest Update</option>
+          <option>Most Popular</option>
+          <option>Top Rated</option>
+          <option>New Added</option>
+          <option>A–Z</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Min Rating</div>
+        <select id="ratingFilter" class="filter-select">
+          <option>Any</option>
+          <option>4.0+</option>
+          <option>4.5+</option>
+          <option>4.8+</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Genres</div>
+        <div class="genre-grid">
+          <label class="genre-check"><input type="checkbox" value="Action" checked/> Action</label>
+          <label class="genre-check"><input type="checkbox" value="Fantasy"/> Fantasy</label>
+          <label class="genre-check"><input type="checkbox" value="Romance"/> Romance</label>
+          <label class="genre-check"><input type="checkbox" value="Isekai"/> Isekai</label>
+          <label class="genre-check"><input type="checkbox" value="Sci-Fi"/> Sci-Fi</label>
+          <label class="genre-check"><input type="checkbox" value="Horror"/> Horror</label>
+          <label class="genre-check"><input type="checkbox" value="Comedy"/> Comedy</label>
+          <label class="genre-check"><input type="checkbox" value="Sports"/> Sports</label>
+          <label class="genre-check"><input type="checkbox" value="Martial Arts"/> Martial Arts</label>
+          <label class="genre-check"><input type="checkbox" value="Drama"/> Drama</label>
+          <label class="genre-check"><input type="checkbox" value="Mystery"/> Mystery</label>
+          <label class="genre-check"><input type="checkbox" value="Slice of Life"/> Slice of Life</label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">Search Title</div>
+        <input id="titleSearch" class="filter-input" type="text" placeholder="e.g. Solo Leveling…"/>
+      </div>
+      <button id="filterBtn" class="btn-filter">Apply Filters</button>
+      <button id="resetBtn" class="btn-reset">Reset All</button>
+    </div>
+ 
+    <!-- Top Rated Sidebar -->
+    <div class="filter-box">
+      <div class="filter-title">Top Rated</div>
+      <div id="topRatedList"></div>
+    </div>
+  </aside>
+ 
+  <!-- Main Content -->
+  <main class="main-content">
+ 
+    <!-- New Releases Banner -->
+    <div class="new-banner">
+      <div class="new-banner-text">
+        <h3>🆕 New This Week</h3>
+        <p>Fresh series added to the catalog — be the first to read</p>
+      </div>
+      <div class="new-banner-chips">
+        <span class="new-chip">Dandadan Ch.182</span>
+        <span class="new-chip">Kaiju No.8 Ch.115</span>
+        <span class="new-chip">Frieren Ch.127</span>
+        <span class="new-chip">Oshi No Ko Ch.162</span>
+        <span class="new-chip">Mashle Ch.163</span>
+      </div>
+    </div>
+ 
+    <!-- Content Header -->
+    <div class="content-header">
+      <div class="results-count">Showing <strong>1–30</strong> of <strong>2,847</strong> series</div>
+      <div class="view-sort">
+        <select id="sortFilter" class="sort-select">
+          <option>Latest Update</option>
+          <option>Most Popular</option>
+          <option>Top Rated</option>
+          <option>New Added</option>
+          <option>A–Z</option>
+        </select>
+        <div class="view-btns">
+          <button class="view-btn active" id="gridBtn" onclick="setView('grid')" title="Grid View">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </button>
+          <button class="view-btn" id="listBtn" onclick="setView('list')" title="List View">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+ 
+    <div id="catalogContainer"></div>
+  </main>
+</div>
+ 
+<!-- Pagination -->
+<div class="pagination">
+  <a href="index.html" class="page-btn wide">← Prev</a>
+  <a href="index.html" class="page-btn">1</a>
+  <a href="page2.html" class="page-btn active">2</a>
+  <a href="page2.html" class="page-btn wide">Next →</a>
+</div>
+ 
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">CoinManga</a>
+        <p>Your #1 destination for manga, manhwa, and manhua. Free, fast, and always up to date with the latest chapters.</p>
+        <div class="footer-social">
+          <a href="https://discord.com" class="social-btn" title="Discord">💬</a>
+          <a href="https://twitter.com" class="social-btn" title="Twitter">🐦</a>
+          <a href="https://reddit.com" class="social-btn" title="Reddit">🤖</a>
+          <a href="https://facebook.com" class="social-btn" title="Facebook">📘</a>
+          <a href="https://instagram.com" class="social-btn" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="page2.html">Manga List</a></li>
+          <li><a href="page2.html#Manhwa">Manhwa</a></li>
+          <li><a href="page2.html#Manhua">Manhua</a></li>
+          <li><a href="page2.html">Latest Updates</a></li>
+          <li><a href="page2.html">Browse All</a></li>
+          <li><a href="page2.html">Bookmarks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Genres</h4>
+        <ul>
+          <li><a href="page2.html#Action">Action</a></li>
+          <li><a href="page2.html#Fantasy">Fantasy</a></li>
+          <li><a href="page2.html#Romance">Romance</a></li>
+          <li><a href="page2.html#Isekai">Isekai</a></li>
+          <li><a href="page2.html#Martial Arts">Martial Arts</a></li>
+          <li><a href="page2.html#Sci-Fi">Sci-Fi</a></li>
+          <li><a href="page2.html#Horror">Horror</a></li>
+          <li><a href="page2.html#Comedy">Comedy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>support@mangaverse.com</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>dmca@mangaverse.com</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Mon–Sat, 9AM–6PM (UTC+8)</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Registered in the Philippines</span>
+        </div>
+        <div style="margin-top:14px;">
+          <h4 style="font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;margin-bottom:8px;color:var(--text)">Newsletter</h4>
+          <div style="display:flex;gap:8px;">
+            <input type="email" placeholder="your@email.com" style="flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--text);font-family:inherit;font-size:12px;outline:none;"/>
+            <button id="newsletterGo" class="btn-nav" style="padding:8px 14px;font-size:12px;">Go</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MangaVerse. All rights reserved. We do not store any files on our server. All content belongs to their respective owners.</p>
+      <div class="footer-bottom-links">
+        <a href="page2.html">Privacy Policy</a>
+        <a href="page2.html">Terms of Service</a>
+        <a href="page2.html">DMCA</a>
+        <a href="page2.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="page2.js"></script>
+</body>
+</html>
